@@ -2,7 +2,7 @@
  * AuthContext — provides authentication state and actions to the whole app.
  * Persists the token in localStorage so sessions survive page refresh.
  */
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useState } from 'react';
 import type { User } from '../types';
 
 interface AuthContextValue {

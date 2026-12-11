@@ -3,12 +3,10 @@
  * Only reachable by admin users (enforced via route guard + API).
  */
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import type { Event } from '../types';
 import { eventsApi, type EventCreatePayload } from '../api/events';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatDateTime } from '../utils/format';
 
 const EMPTY_FORM: EventCreatePayload = {
@@ -22,8 +20,6 @@ const EMPTY_FORM: EventCreatePayload = {
 };
 
 export function AdminPage() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
   const [events, setEvents] = useState<Event[]>([]);
   const [form, setForm] = useState<EventCreatePayload>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -34,9 +30,8 @@ export function AdminPage() {
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
-    if (user?.role !== 'admin') navigate('/events');
-    else loadEvents();
-  }, [user]);
+    loadEvents();
+  }, []);
 
   const loadEvents = async () => {
     try {
