@@ -6,8 +6,9 @@ total price at booking time, timestamp, and status.
 import uuid
 from datetime import datetime, timezone
 from enum import Enum as PyEnum
+from typing import Optional
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, Numeric, String
+from sqlalchemy import DateTime, ForeignKey, Integer, Numeric, String, TypeDecorator, VARCHAR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -16,6 +17,28 @@ from app.db.base import Base
 class BookingStatus(str, PyEnum):
     CONFIRMED = "confirmed"
     CANCELLED = "cancelled"
+
+
+class BookingStatusType(TypeDecorator):
+    """
+    Stores BookingStatus as a plain VARCHAR in the database using the enum
+    *value* (lowercase).  This avoids the asyncpg native-enum serialiser
+    sending the Python member *name* (CONFIRMED) instead of the value.
+    """
+    impl = VARCHAR(20)
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        if isinstance(value, BookingStatus):
+            return value.value  # "confirmed" / "cancelled"
+        return str(value)
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return None
+        return BookingStatus(value)
 
 
 class Booking(Base):
@@ -33,7 +56,9 @@ class Booking(Base):
     tickets: Mapped[int] = mapped_column(Integer, nullable=False)
     total_price: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
     status: Mapped[BookingStatus] = mapped_column(
-        Enum(BookingStatus), nullable=False, default=BookingStatus.CONFIRMED
+        BookingStatusType(),
+        nullable=False,
+        default=BookingStatus.CONFIRMED,
     )
     booked_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
