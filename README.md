@@ -96,6 +96,9 @@ cp .env.example .env
 # Run migrations
 alembic upgrade head
 
+# Seed the admin user (email: admin@tickethub.com, password: Admin@1234)
+python scripts/seed_admin.py
+
 # Start the API server
 uvicorn app.main:app --reload
 ```
@@ -143,6 +146,10 @@ SECRET_KEY=test DATABASE_URL=sqlite+aiosqlite:///./test.db \
 | Integration: Event endpoints | 7 | ✅ Pass |
 | Integration: Booking endpoints | 11 | ✅ Pass |
 | **Total** | **38** | **✅ 38/38** |
+
+**Overall coverage: 79%** — full HTML report available at `backend/htmlcov/index.html` after running `run_tests_coverage.bat`.
+
+See [`prompts/test-report.md`](prompts/test-report.md) for the complete per-module breakdown and business rule coverage map.
 
 ---
 
