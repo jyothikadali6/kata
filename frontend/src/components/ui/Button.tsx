@@ -1,19 +1,25 @@
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'success';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   loading?: boolean;
 }
 
 const variantClasses = {
-  primary: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm',
-  secondary: 'bg-white hover:bg-gray-50 text-gray-700 ring-1 ring-gray-300',
-  danger: 'bg-red-600 hover:bg-red-700 text-white shadow-sm',
+  primary:
+    'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-sm shadow-indigo-200',
+  secondary:
+    'bg-white hover:bg-gray-50 text-gray-700 ring-1 ring-gray-200 shadow-sm',
+  danger:
+    'bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white shadow-sm shadow-red-100',
   ghost: 'hover:bg-gray-100 text-gray-600',
+  success:
+    'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-sm shadow-emerald-100',
 };
 
 const sizeClasses = {
+  xs: 'px-2.5 py-1 text-xs',
   sm: 'px-3 py-1.5 text-sm',
   md: 'px-4 py-2 text-sm',
   lg: 'px-6 py-3 text-base',
@@ -32,10 +38,10 @@ export function Button({
     <button
       disabled={disabled || loading}
       className={`
-        inline-flex items-center justify-center rounded-lg font-medium
-        transition-colors duration-150 focus:outline-none focus:ring-2
+        inline-flex items-center justify-center rounded-xl font-semibold
+        transition-all duration-150 focus:outline-none focus:ring-2
         focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50
-        disabled:cursor-not-allowed
+        disabled:cursor-not-allowed active:scale-[0.97]
         ${variantClasses[variant]} ${sizeClasses[size]} ${className}
       `}
       {...props}

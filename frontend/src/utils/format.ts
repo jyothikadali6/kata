@@ -1,4 +1,4 @@
-/**Formatting helpers used across the UI. */
+/** Formatting helpers used across the UI. */
 
 export function formatDate(isoString: string): string {
   return new Date(isoString).toLocaleDateString('en-US', {
@@ -35,13 +35,17 @@ export function categoryIcon(category: string): string {
   return CATEGORY_ICONS[category.toLowerCase()] ?? '🎟️';
 }
 
-const CATEGORY_COLORS: Record<string, string> = {
-  concert: 'bg-purple-100 text-purple-700',
-  conference: 'bg-blue-100 text-blue-700',
-  sports: 'bg-green-100 text-green-700',
-  theatre: 'bg-amber-100 text-amber-700',
+/**
+ * Returns a Tailwind gradient string for use in `bg-gradient-to-br {value}`.
+ * e.g. "from-purple-500 to-violet-700"
+ */
+const CATEGORY_GRADIENTS: Record<string, string> = {
+  concert:    'from-purple-500 to-violet-700',
+  conference: 'from-blue-500 to-cyan-700',
+  sports:     'from-emerald-500 to-green-700',
+  theatre:    'from-amber-500 to-orange-600',
 };
 
 export function categoryColor(category: string): string {
-  return CATEGORY_COLORS[category.toLowerCase()] ?? 'bg-gray-100 text-gray-700';
+  return CATEGORY_GRADIENTS[category.toLowerCase()] ?? 'from-indigo-500 to-violet-700';
 }

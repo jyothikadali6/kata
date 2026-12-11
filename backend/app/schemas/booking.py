@@ -32,3 +32,8 @@ class BookingOut(BaseModel):
     event_venue: str = ""
 
     model_config = {"from_attributes": True}
+
+
+class BookingAdminOut(BookingOut):
+    """Extended booking schema for admin — includes the booker's username."""
+    username: str = ""

@@ -1,13 +1,13 @@
-"""Booking routes — my bookings and cancel."""
+"""Booking routes — my bookings, cancel, and admin all-bookings."""
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.dependencies import get_current_user
+from app.api.dependencies import get_current_user, require_admin
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
-from app.schemas.booking import BookingOut, BookTicketsRequest
+from app.schemas.booking import BookingAdminOut, BookingOut, BookTicketsRequest
 from app.services.booking_service import BookingService
 
 router = APIRouter(prefix="/api/bookings", tags=["bookings"])
@@ -24,6 +24,15 @@ async def my_bookings(
 ):
     """Return all bookings for the authenticated user."""
     return await service.get_my_bookings(current_user.id)
+
+
+@router.get("/all", response_model=list[BookingAdminOut])
+async def all_bookings(
+    _: User = Depends(require_admin),
+    service: BookingService = Depends(_service),
+):
+    """Return every booking across all users (admin only)."""
+    return await service.get_all_bookings()
 
 
 @router.post("/{booking_id}/cancel", response_model=BookingOut)

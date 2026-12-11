@@ -124,6 +124,18 @@ class BookingService:
             for b in bookings
         ]
 
+    async def get_all_bookings(self) -> list:
+        """Return every booking across all users (admin only)."""
+        from app.schemas.booking import BookingAdminOut
+        bookings = await self._booking_repo.list_all()
+        return [
+            BookingAdminOut(
+                **self._to_out(b, b.event.name, b.event.event_datetime, b.event.venue).model_dump(),
+                username=b.user.username,
+            )
+            for b in bookings
+        ]
+
     # ------------------------------------------------------------------ helpers
 
     @staticmethod

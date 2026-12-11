@@ -31,6 +31,15 @@ class BookingRepository:
         )
         return list(result.scalars().all())
 
+    async def list_all(self) -> list[Booking]:
+        """Return every booking across all users (admin use)."""
+        result = await self._db.execute(
+            select(Booking)
+            .options(selectinload(Booking.event), selectinload(Booking.user))
+            .order_by(Booking.booked_at.desc())
+        )
+        return list(result.scalars().all())
+
     async def create(self, booking: Booking) -> Booking:
         self._db.add(booking)
         await self._db.commit()
