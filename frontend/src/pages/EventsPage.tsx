@@ -8,7 +8,7 @@ const CATEGORIES = ['', 'concert', 'conference', 'sports', 'theatre'];
 const POLL_MS = 5000;
 
 const categoryIcons: Record<string, string> = {
-  '': '✨',
+  '': '🎯',
   concert: '🎵',
   conference: '🎤',
   sports: '⚽',
@@ -120,14 +120,14 @@ export function EventsPage() {
             </select>
             <input
               type="number"
-              placeholder="Min $"
+              placeholder="Min ₹"
               value={search.price_min}
               onChange={(e) => setSearch((s) => ({ ...s, price_min: e.target.value }))}
               className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:bg-white transition-all"
             />
             <input
               type="number"
-              placeholder="Max $"
+              placeholder="Max ₹"
               value={search.price_max}
               onChange={(e) => setSearch((s) => ({ ...s, price_max: e.target.value }))}
               className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:bg-white transition-all"

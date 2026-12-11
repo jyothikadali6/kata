@@ -40,7 +40,7 @@ def _build_confirmation_email(
 ) -> MIMEMultipart:
     settings = get_settings()
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"🎟️ Booking Confirmed — {event_name}"
+    msg["Subject"] = f"Booking Confirmed — {event_name}"
     msg["From"] = settings.email_from
     msg["To"] = to_email
 
@@ -53,7 +53,7 @@ Event:    {event_name}
 Venue:    {event_venue}
 Date:     {_format_dt(event_datetime)}
 Tickets:  {tickets}
-Total:    ${total_price:.2f}
+Total:    ₹{total_price:.0f}
 
 Booking ID: {booking_id}
 
@@ -119,7 +119,7 @@ Enjoy the event!
                     </tr>
                     <tr>
                       <td style="padding:6px 0;font-size:14px;color:#6b7280;border-top:1px solid #ede9fe;">💰 Total Paid</td>
-                      <td style="padding:6px 0;font-size:18px;color:#7c3aed;font-weight:800;border-top:1px solid #ede9fe;">${total_price:.2f}</td>
+                      <td style="padding:6px 0;font-size:18px;color:#7c3aed;font-weight:800;border-top:1px solid #ede9fe;">₹{total_price:.0f}</td>
                     </tr>
                   </table>
                 </td>
@@ -184,7 +184,7 @@ Event:    {event_name}
 Venue:    {event_venue}
 Date:     {_format_dt(event_datetime)}
 Tickets:  {tickets}
-Refund:   ${total_price:.2f}
+Refund:   ₹{total_price:.0f}
 
 Booking ID: {booking_id}
 
@@ -212,7 +212,7 @@ We hope to see you at a future event!
             <p style="margin:0;font-size:15px;color:#374151;">Hi <strong>{username}</strong>,</p>
             <p style="margin:12px 0 0;font-size:15px;color:#6b7280;line-height:1.6;">
               Your booking for <strong>{event_name}</strong> has been cancelled. A refund of
-              <strong style="color:#374151;">${total_price:.2f}</strong> will be processed within 5–7 business days.
+              <strong style="color:#374151;">₹{total_price:.0f}</strong> will be processed within 5–7 business days.
             </p>
           </td>
         </tr>
@@ -222,7 +222,7 @@ We hope to see you at a future event!
               <tr><td style="padding:4px 0;font-size:13px;color:#6b7280;">Event</td><td style="font-size:13px;color:#111827;font-weight:600;">{event_name}</td></tr>
               <tr><td style="padding:4px 0;font-size:13px;color:#6b7280;">Venue</td><td style="font-size:13px;color:#111827;">{event_venue}</td></tr>
               <tr><td style="padding:4px 0;font-size:13px;color:#6b7280;">Tickets</td><td style="font-size:13px;color:#111827;">{tickets}</td></tr>
-              <tr><td style="padding:4px 0;font-size:13px;color:#6b7280;">Refund Amount</td><td style="font-size:15px;color:#dc2626;font-weight:700;">${total_price:.2f}</td></tr>
+              <tr><td style="padding:4px 0;font-size:13px;color:#6b7280;">Refund Amount</td><td style="font-size:15px;color:#dc2626;font-weight:700;">₹{total_price:.0f}</td></tr>
             </table>
             <p style="margin:16px 0 0;font-size:12px;color:#9ca3af;">Booking ID: {booking_id}</p>
           </td>
@@ -247,6 +247,8 @@ We hope to see you at a future event!
 def _send_sync(msg: MIMEMultipart, to_email: str) -> None:
     """Blocking SMTP send — called in a thread pool so it doesn't block asyncio."""
     settings = get_settings()
+    logger.info("DEBUG: smtp_username=%s, smtp_password_len=%d, email_enabled=%s",
+                repr(settings.smtp_username), len(settings.smtp_password) if settings.smtp_password else 0, settings.email_enabled)
     if not settings.email_enabled:
         logger.info("Email disabled — skipping send to %s", to_email)
         return

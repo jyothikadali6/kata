@@ -2,8 +2,6 @@
 Application configuration loaded from environment variables.
 Uses pydantic-settings for type-safe, validated config.
 """
-from functools import lru_cache
-
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
@@ -28,7 +26,6 @@ class Settings(BaseSettings):
     email_enabled: bool = True
 
 
-@lru_cache()
 def get_settings() -> Settings:
-    """Return a cached Settings instance (singleton via lru_cache)."""
+    """Return Settings — reads from environment and .env file each time."""
     return Settings()

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Booking } from '../types';
 import { bookingsApi } from '../api/bookings';
 import { Button } from '../components/ui/Button';
-import { formatCurrency, formatDateTime, categoryIcon } from '../utils/format';
+import { formatCurrency, formatDateTime } from '../utils/format';
 import { useToast } from '../context/ToastContext';
 import { usePolling } from '../hooks/usePolling';
 

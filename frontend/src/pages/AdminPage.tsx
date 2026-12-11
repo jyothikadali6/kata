@@ -1,7 +1,7 @@
 /**
  * Admin dashboard — stats overview, event CRUD, and live bookings feed.
  */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Event } from '../types';
 import type { BookingAdmin } from '../api/bookings';
 import { eventsApi, type EventCreatePayload } from '../api/events';
@@ -196,7 +196,7 @@ export function AdminPage() {
                 </div>
                 <div className="flex gap-3 pt-2">
                   <Button type="submit" loading={loading} className="flex-1">
-                    {editingId ? '💾 Save Changes' : '✨ Create Event'}
+                    {editingId ? '💾 Save Changes' : 'Create Event'}
                   </Button>
                   <Button type="button" variant="secondary" onClick={() => setShowForm(false)}>
                     Cancel

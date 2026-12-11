@@ -52,7 +52,7 @@ export function Navbar() {
                         : 'bg-violet-100 text-violet-700 hover:bg-violet-200'
                     }`}
                   >
-                    ⚡ Admin
+                    Admin
                   </Link>
                 )}
                 <div className="flex items-center gap-3 pl-2 border-l border-gray-200">
@@ -101,7 +101,7 @@ export function Navbar() {
               <Link to="/events" className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50" onClick={() => setMobileOpen(false)}>Events</Link>
               <Link to="/my-bookings" className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50" onClick={() => setMobileOpen(false)}>My Bookings</Link>
               {user?.role === 'admin' && (
-                <Link to="/admin" className="block px-3 py-2 rounded-lg text-sm font-bold text-violet-700 hover:bg-violet-50" onClick={() => setMobileOpen(false)}>⚡ Admin</Link>
+                <Link to="/admin" className="block px-3 py-2 rounded-lg text-sm font-bold text-violet-700 hover:bg-violet-50" onClick={() => setMobileOpen(false)}>Admin</Link>
               )}
               <button onClick={() => { handleLogout(); setMobileOpen(false); }} className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">
                 Sign out
