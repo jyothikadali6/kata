@@ -1,5 +1,6 @@
 """Alembic environment — uses async engine and auto-detects models."""
 import asyncio
+import os
 from logging.config import fileConfig
 
 from sqlalchemy import pool
@@ -15,6 +16,12 @@ import app.models  # noqa: F401 — registers User, Event, Booking with Base
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
+
+# Override sqlalchemy.url with DATABASE_URL env var if present
+# This ensures Docker (db container) and local (localhost) both work correctly
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+    config.set_main_option("sqlalchemy.url", database_url)
 
 target_metadata = Base.metadata
 
