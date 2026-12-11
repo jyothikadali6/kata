@@ -41,7 +41,7 @@ def _build_confirmation_email(
 ) -> MIMEMultipart:
     settings = get_settings()
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"Booking Confirmed — {event_name}"
+    msg["Subject"] = "TicketHub — Booking Confirmation"
     msg["Message-ID"] = make_msgid(domain="tickethub.com")
     msg["From"] = formataddr(("TicketHub", settings.email_from))
     msg["Reply-To"] = settings.email_from
@@ -174,7 +174,7 @@ def _build_cancellation_email(
 ) -> MIMEMultipart:
     settings = get_settings()
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"Booking Cancelled — {event_name}"
+    msg["Subject"] = "TicketHub — Booking Cancelled"
     msg["Message-ID"] = make_msgid(domain="tickethub.com")
     msg["From"] = formataddr(("TicketHub", settings.email_from))
     msg["Reply-To"] = settings.email_from
