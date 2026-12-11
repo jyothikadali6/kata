@@ -2,7 +2,7 @@
 from typing import Optional
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, BackgroundTasks, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies import get_current_user, require_admin
@@ -10,6 +10,7 @@ from app.db.session import get_db
 from app.models.user import User
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
+from app.repositories.user_repository import UserRepository
 from app.schemas.booking import BookTicketsRequest, BookingOut
 from app.schemas.event import AddSeatsRequest, EventCreate, EventOut, EventUpdate
 from app.services.booking_service import BookingService
@@ -23,7 +24,7 @@ def _event_service(db: AsyncSession = Depends(get_db)) -> EventService:
 
 
 def _booking_service(db: AsyncSession = Depends(get_db)) -> BookingService:
-    return BookingService(BookingRepository(db), EventRepository(db))
+    return BookingService(BookingRepository(db), EventRepository(db), UserRepository(db))
 
 
 @router.get("", response_model=list[EventOut])
@@ -105,8 +106,16 @@ async def add_seats(
 async def book_event(
     event_id: str,
     payload: BookTicketsRequest,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(get_current_user),
     service: BookingService = Depends(_booking_service),
 ):
-    """Book tickets for an event (authenticated users)."""
-    return await service.book_tickets(event_id, current_user.id, payload)
+    """Book tickets and email a confirmation."""
+    return await service.book_tickets(
+        event_id,
+        current_user.id,
+        payload,
+        user_email=current_user.email,
+        username=current_user.username,
+        background_tasks=background_tasks,
+    )

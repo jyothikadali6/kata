@@ -2,9 +2,10 @@
 Application configuration loaded from environment variables.
 Uses pydantic-settings for type-safe, validated config.
 """
-from pydantic_settings import BaseSettings
-from pydantic import ConfigDict
 from functools import lru_cache
+
+from pydantic import ConfigDict
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -17,6 +18,14 @@ class Settings(BaseSettings):
     secret_key: str
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
+
+    # Email / SMTP
+    smtp_host: str = "sandbox.smtp.mailtrap.io"
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    email_from: str = "noreply@tickethub.com"
+    email_enabled: bool = True
 
 
 @lru_cache()
