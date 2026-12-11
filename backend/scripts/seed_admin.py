@@ -17,6 +17,8 @@ import sys
 # Allow running from the repo root or the backend/ directory
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# Import ALL models first so SQLAlchemy can resolve all relationships
+import app.models  # noqa: F401
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy import select
 
