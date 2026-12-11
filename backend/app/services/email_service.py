@@ -18,6 +18,7 @@ import smtplib
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import formataddr, make_msgid
 
 from app.core.config import get_settings
 
@@ -41,7 +42,9 @@ def _build_confirmation_email(
     settings = get_settings()
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"Booking Confirmed — {event_name}"
-    msg["From"] = settings.email_from
+    msg["Message-ID"] = make_msgid(domain="tickethub.com")
+    msg["From"] = formataddr(("TicketHub", settings.email_from))
+    msg["Reply-To"] = settings.email_from
     msg["To"] = to_email
 
     plain = f"""
@@ -172,7 +175,9 @@ def _build_cancellation_email(
     settings = get_settings()
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"Booking Cancelled — {event_name}"
-    msg["From"] = settings.email_from
+    msg["Message-ID"] = make_msgid(domain="tickethub.com")
+    msg["From"] = formataddr(("TicketHub", settings.email_from))
+    msg["Reply-To"] = settings.email_from
     msg["To"] = to_email
 
     plain = f"""
