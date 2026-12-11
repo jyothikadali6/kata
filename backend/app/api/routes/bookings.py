@@ -1,0 +1,36 @@
+"""Booking routes — my bookings and cancel."""
+from fastapi import APIRouter, Depends, status
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.dependencies import get_current_user
+from app.db.session import get_db
+from app.models.user import User
+from app.repositories.booking_repository import BookingRepository
+from app.repositories.event_repository import EventRepository
+from app.schemas.booking import BookingOut, BookTicketsRequest
+from app.services.booking_service import BookingService
+
+router = APIRouter(prefix="/api/bookings", tags=["bookings"])
+
+
+def _service(db: AsyncSession = Depends(get_db)) -> BookingService:
+    return BookingService(BookingRepository(db), EventRepository(db))
+
+
+@router.get("/me", response_model=list[BookingOut])
+async def my_bookings(
+    current_user: User = Depends(get_current_user),
+    service: BookingService = Depends(_service),
+):
+    """Return all bookings for the authenticated user."""
+    return await service.get_my_bookings(current_user.id)
+
+
+@router.post("/{booking_id}/cancel", response_model=BookingOut)
+async def cancel_booking(
+    booking_id: str,
+    current_user: User = Depends(get_current_user),
+    service: BookingService = Depends(_service),
+):
+    """Cancel a booking (owner only, before the event starts)."""
+    return await service.cancel_booking(booking_id, current_user.id)
