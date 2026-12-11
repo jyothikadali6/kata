@@ -245,26 +245,47 @@ We hope to see you at a future event!
 
 
 def _send_sync(msg: MIMEMultipart, to_email: str) -> None:
-    """Blocking SMTP send — called in a thread pool so it doesn't block asyncio."""
+    """Blocking SMTP send — called in a thread pool so it doesn't block asyncio.
+
+    Gmail frequently rejects bursts of rapid SMTP logins with a transient
+    auth error, so we retry a few times with backoff before giving up.
+    """
+    import time
+    import traceback
+
     settings = get_settings()
-    logger.info("DEBUG: smtp_username=%s, smtp_password_len=%d, email_enabled=%s",
-                repr(settings.smtp_username), len(settings.smtp_password) if settings.smtp_password else 0, settings.email_enabled)
+    logger.info(
+        "DEBUG: smtp_username=%s, smtp_password_len=%d, email_enabled=%s",
+        repr(settings.smtp_username),
+        len(settings.smtp_password) if settings.smtp_password else 0,
+        settings.email_enabled,
+    )
     if not settings.email_enabled:
         logger.info("Email disabled — skipping send to %s", to_email)
         return
     if not settings.smtp_username or not settings.smtp_password:
         logger.warning("SMTP credentials not set — skipping email to %s", to_email)
         return
-    try:
-        with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:
-            server.ehlo()
-            server.starttls()
-            server.login(settings.smtp_username, settings.smtp_password)
-            server.sendmail(settings.email_from, to_email, msg.as_string())
-        logger.info("Email sent to %s: %s", to_email, msg["Subject"])
-    except Exception as exc:
-        # Never let email failure break the booking flow
-        logger.error("Failed to send email to %s: %s", to_email, exc)
+
+    attempts = 3
+    for attempt in range(1, attempts + 1):
+        try:
+            with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=15) as server:
+                server.ehlo()
+                server.starttls()
+                server.login(settings.smtp_username, settings.smtp_password)
+                server.sendmail(settings.email_from, to_email, msg.as_string())
+            logger.info("Email sent to %s: %s", to_email, msg["Subject"])
+            return
+        except Exception as exc:
+            logger.error(
+                "Email attempt %d/%d FAILED for %s: %s\n%s",
+                attempt, attempts, to_email, exc, traceback.format_exc(),
+            )
+            if attempt < attempts:
+                time.sleep(5)  # back off before retrying Gmail login
+    # Never let email failure break the booking flow
+    logger.error("Giving up sending email to %s after %d attempts", to_email, attempts)
 
 
 class EmailService:

@@ -3,10 +3,15 @@ FastAPI application factory.
 Keeps app creation in a function so tests can call create_app() with
 different settings without importing module-level side effects.
 """
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import auth, bookings, events
+
+# Make INFO-level app logs (e.g. email sent/failed) visible in container logs
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message)s")
 
 
 def create_app() -> FastAPI:
