@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# TicketHub — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript + Vite + Tailwind CSS v4 single-page application for the TicketHub event booking system.
 
-Currently, two official plugins are available:
+The full project documentation — overview, backend and frontend setup, screenshots, test report, and the **My AI Usage** section — lives in the repository root: [`../README.md`](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd frontend
+npm install
+npm run dev        # dev server with proxy to http://localhost:8000
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Vite dev server with hot reload |
+| `npm run build` | TypeScript compile (`tsc -b`) + Vite production build to `dist/` |
+| `npm run lint` | Oxlint static analysis |
+| `npm run preview` | Serve the production build locally |
+
+## Configuration
+
+Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` when the backend is not reached through the dev proxy (e.g. production deployments). Local development needs no `.env` — `vite.config.ts` proxies `/api` to `http://localhost:8000`.
+
+## Structure
+
+- `src/api/` — Axios client and typed endpoint wrappers (events, bookings, auth)
+- `src/components/` — shared UI (Navbar, EventCard, Button, Input, Modal)
+- `src/context/` — AuthContext (JWT persistence) and ToastContext
+- `src/hooks/usePolling.ts` — live seat/booking refresh every 5 seconds
+- `src/pages/` — Home, Login, Register, Events, My Bookings, Admin
+- `src/types/`, `src/utils/` — shared types and formatting helpers
+
+## Production container
+
+`Dockerfile` builds this app and serves it through nginx (`nginx.conf`), which proxies `/api/` to the backend container. Run the whole stack with `docker-compose up --build` from the repository root.

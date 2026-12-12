@@ -191,7 +191,7 @@ export function AdminPage() {
                 <Input label="Venue" name="venue" value={form.venue} onChange={handleChange} required />
                 <Input label="Date & Time" name="event_datetime" type="datetime-local" value={form.event_datetime} onChange={handleChange} required />
                 <div className="grid grid-cols-2 gap-4">
-                  <Input label="Ticket Price ($)" name="ticket_price" type="number" min={0} step={0.01} value={form.ticket_price} onChange={handleChange} required />
+                  <Input label="Ticket Price (₹)" name="ticket_price" type="number" min={0} step={0.01} value={form.ticket_price} onChange={handleChange} required />
                   <Input label="Seats Available" name="seats_available" type="number" min={1} value={form.seats_available} onChange={handleChange} required />
                 </div>
                 <div className="flex gap-3 pt-2">
