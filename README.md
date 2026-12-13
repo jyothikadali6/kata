@@ -76,7 +76,7 @@ event-booking/
 
 | | |
 |---|---|
-| **Live App** | https://tickethub-jyothikadali6.vercel.app |
+| **Live App** | https://kata-livid.vercel.app |
 | **Backend API** | https://tickethub-backend-xtil.onrender.com/docs |
 
 ### Demo Credentials
