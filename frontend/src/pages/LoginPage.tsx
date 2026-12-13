@@ -22,8 +22,8 @@ export function LoginPage() {
     try {
       const { access_token, user } = await authApi.login(email, password);
       login(access_token, user);
-      toast.success(`Welcome back, ${user.username}! 👋`);
-      navigate('/events');
+      toast.success(`Welcome back, ${user.username}!`);
+      navigate(user.role === 'admin' ? '/admin' : '/events');
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Invalid email or password');
     } finally {
