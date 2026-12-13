@@ -72,7 +72,32 @@ event-booking/
 
 ---
 
-## Local Setup
+## Demo
+
+| | |
+|---|---|
+| **Live App** | https://tickethub-jyothikadali6.vercel.app |
+| **Backend API** | https://tickethub-backend-xtil.onrender.com/docs |
+
+### Demo Credentials
+
+**Admin account** — full access to create/edit/delete events, add seats, and view all bookings:
+
+| Field | Value |
+|---|---|
+| Email | `admin@tickethub.com` |
+| Password | `Admin@1234` |
+
+**Regular user** — register a new account on the app, or use:
+
+| Field | Value |
+|---|---|
+| Email | any email you register with |
+| Password | password you set during registration |
+
+> Note: The free Render instance spins down after 15 minutes of inactivity. The first request after inactivity may take up to 50 seconds to respond — this is normal for the free tier.
+
+---
 
 ### Prerequisites
 - Python 3.11+
